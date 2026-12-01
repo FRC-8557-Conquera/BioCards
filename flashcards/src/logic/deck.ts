@@ -5,17 +5,29 @@ SCALABLE CARDS
 SHUFFLING CARDS(NO REPEATS)
 */
 
-type FlashCard={
+export type FlashCard={
     front:Front;
     back:string;
 }
 
-type Front={
+export type Front={
     image?:any;
     question:string;
 }
 
-let deck:FlashCard[]=[
+export function shuffleDeck(deck:FlashCard[]) :FlashCard[]{
+const shuffledCards = [...deck];
+    for (let i=shuffledCards.length-1; i>0; i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        const temp: FlashCard = shuffledCards[i];
+        shuffledCards[i] = shuffledCards[j];
+        shuffledCards[j] = temp;
+    }
+    return shuffledCards;
+}
+
+// EDIT THE DECK FURTHER HERE
+export const deck:FlashCard[]=[
     {
         front:{
             image:"Example type",
@@ -24,13 +36,3 @@ let deck:FlashCard[]=[
         back:"Example type"
     }
 ];
-
-function shuffleDeck(deck:FlashCard[]){
-    for(let i=deck.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i + 1));
-        let temp:FlashCard=deck[i];
-        deck[i]=deck[j];
-        deck[j]=temp;
-    }
-}
-
