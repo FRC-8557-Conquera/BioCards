@@ -1,45 +1,73 @@
-import { Button, StyleSheet, Text, View } from "react-native";
-import { IconButton, ProgressBar } from "react-native-paper";
-import { shuffleDeck, deck } from "../logic/deck";
+import { Image, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { clampPosition, findDeck } from "../logic/deck";
+import { StudyHeader } from "../components/StudyHeader";
+import { CardFace } from "../components/CardFace";
+import { PrimaryButton } from "../components/Buttons";
+import { colors, fonts } from "../theme";
 
 export default function Index() {
-  let pos=0
+  const params = useLocalSearchParams<{ deck?: string; pos?: string }>();
+  const deck = findDeck(params.deck);
 
+  if (!deck) {
+    return <Redirect href="/decks" />;
+  }
+
+  const deckId = deck.id;
+  const pos = clampPosition(Number(params.pos ?? "0"), deck.cards.length);
+  const currentCard = deck.cards[pos];
+
+  function showAnswer() {
+    router.replace({ pathname: "/back", params: { deck: deckId, pos: pos } });
+  }
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.topBar}>
-        <IconButton icon="arrow_back" size={24} onPress={() => alert("Pressed!")} />
+    <SafeAreaView style={styles.screen}>
+      <StudyHeader deckTitle={deck.title} cardNumber={pos + 1} totalCards={deck.cards.length} />
+
+      <View style={styles.cardArea}>
+        <CardFace>
+          {currentCard.front.image && (
+            <Image source={currentCard.front.image} style={styles.cardImage} />
+          )}
+          <Text style={styles.question}>{currentCard.front.question}</Text>
+        </CardFace>
       </View>
 
-      <View style={styles.content}>
-        <Text style={styles.title}>Question x out of y.</Text>
-        <ProgressBar progress={pos/deck.length} style={styles.progressBar} />
+      <View style={styles.footer}>
+        <PrimaryButton label="Show answer" onPress={showAnswer} />
       </View>
-      <Button title="Next" onPress={() => pos++} />
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    backgroundColor: colors.background,
   },
-  topBar: {
-    flexDirection: "row",
-  },
-  content: {
+  cardArea: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 16,
+    padding: 24,
   },
-  progressBar: {
-    width: 240,
+  cardImage: {
+    width: 200,
+    height: 200,
+    borderRadius: 18,
   },
-  title: {
-    fontWeight: "bold",
-    fontSize: 20,
+  question: {
+    fontFamily: fonts.semiBold,
+    fontSize: 24,
+    lineHeight: 34,
+    color: colors.textPrimary,
+    textAlign: "center",
   },
-
+  footer: {
+    flexDirection: "row",
+    gap: 12,
+    paddingHorizontal: 24,
+    paddingBottom: 16,
+  },
 });
