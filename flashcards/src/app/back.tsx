@@ -39,13 +39,16 @@ export default function Back() {
 
       <View style={styles.cardArea}>
         <CardFace>
-          <Text style={styles.answer}>{currentCard.back}</Text>
+          <View>
+            {currentCard.name && <Text style={styles.speciesName}>{currentCard.name}</Text>}
+            <Text style={styles.answer}>{currentCard.back}</Text>
+          </View>
         </CardFace>
       </View>
 
       <View style={styles.footer}>
-        <SecondaryButton label="Previous" onPress={goToPreviousCard} disabled={isFirstCard} />
-        <PrimaryButton label={isLastCard ? "Finish" : "Next"} onPress={goToNextCard} />
+        <SecondaryButton label="Önceki" onPress={goToPreviousCard} disabled={isFirstCard} />
+        <PrimaryButton label={isLastCard ? "Bitir" : "Sonraki"} onPress={goToNextCard} />
       </View>
     </SafeAreaView>
   );
@@ -60,12 +63,17 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 24,
   },
+  speciesName: {
+    fontFamily: fonts.semiBold,
+    fontSize: 14,
+    color: colors.primary,
+    marginBottom: 6,
+  },
   answer: {
-    fontFamily: fonts.bold,
-    fontSize: 28,
-    lineHeight: 38,
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    lineHeight: 25,
     color: colors.textPrimary,
-    textAlign: "center",
   },
   footer: {
     flexDirection: "row",

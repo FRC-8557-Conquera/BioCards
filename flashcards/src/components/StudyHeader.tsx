@@ -19,7 +19,7 @@ export function StudyHeader({ deckTitle, cardNumber, totalCards }: StudyHeaderPr
           onPress={() => router.replace("/decks")}
           hitSlop={12}
           accessibilityRole="button"
-          accessibilityLabel="Back to decks"
+          accessibilityLabel="Destelere dön"
           style={styles.backButton}
         >
           <MaterialCommunityIcons name="arrow-left" size={24} color={colors.textPrimary} />

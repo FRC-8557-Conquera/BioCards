@@ -37,7 +37,7 @@ export default function Index() {
       </View>
 
       <View style={styles.footer}>
-        <PrimaryButton label="Show answer" onPress={showAnswer} />
+        <PrimaryButton label="Cevabı göster" onPress={showAnswer} />
       </View>
     </SafeAreaView>
   );

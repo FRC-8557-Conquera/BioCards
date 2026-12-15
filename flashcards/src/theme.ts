@@ -1,14 +1,16 @@
 export const colors = {
   background: "#FFFFFF",
   card: "#FFFFFF",
-  border: "#E6E6E6",
-  textPrimary: "#111111",
-  textMuted: "#6B6B6B",
-  primaryButton: "#111111",
+  border: "#ECE6E6",
+  textPrimary: "#141414",
+  textMuted: "#6E6767",
+  primary: "#C8102E",
+  primaryButton: "#C8102E",
   primaryButtonText: "#FFFFFF",
-  subtleFill: "#F2F2F2",
-  progressTrack: "#E6E6E6",
-  progressFill: "#111111",
+  subtleFill: "#F7F2F2",
+  progressTrack: "#EFE8E8",
+  progressFill: "#C8102E",
+  deckShade: "rgba(20, 4, 8, 0.78)",
 };
 
 export const fonts = {
